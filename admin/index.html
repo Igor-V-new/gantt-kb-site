@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#061a13" />
+    <title>Управление базой знаний</title>
+
+    <style>
+      #cms-loading {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        gap: 10px;
+        padding: 24px;
+        text-align: center;
+        background:
+          radial-gradient(900px 520px at 82% -10%, rgba(41, 178, 74, 0.2), transparent 62%),
+          #061a13;
+        color: #f2f7f3;
+        font: 16px/1.55 "Golos Text", "Segoe UI", Arial, sans-serif;
+      }
+
+      #cms-loading p {
+        margin: 0;
+      }
+
+      #cms-loading .hint {
+        color: #a9c3b5;
+        font-size: 0.88rem;
+      }
+
+      #cms-loading .slow {
+        visibility: hidden;
+        animation: cms-show 0s 12s forwards;
+      }
+
+      @keyframes cms-show {
+        to {
+          visibility: visible;
+        }
+      }
+
+      /* Сообщение исчезает, когда Sveltia CMS отрисовала интерфейс */
+      body:has(.app-shell) #cms-loading,
+      body:has(.nc-root) #cms-loading {
+        display: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="cms-loading">
+      <p><strong>Загрузка редактора…</strong></p>
+      <p class="slow">
+        Загрузка занимает дольше обычного. Проверьте соединение с интернетом и обновите страницу.
+      </p>
+      <p class="hint">Если страница так и не открылась, включите JavaScript или обновите браузер.</p>
+    </div>
+
+    <!-- Sveltia CMS: загружается с CDN и работает напрямую с GitHub -->
+    <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+  </body>
+</html>

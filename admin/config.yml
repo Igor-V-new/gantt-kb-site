@@ -1,0 +1,124 @@
+# ==========================================================================
+# Sveltia CMS — настройки личной базы знаний «Теория и практика Ганта»
+#
+# Вход в админку: личный токен GitHub (fine-grained PAT только на приватный
+# репозиторий с исходниками, права Contents: Read and write).
+# Пароль от зашифрованной страницы здесь не хранится и в админке не нужен.
+# ==========================================================================
+
+# Адрес опубликованной страницы (сайт живёт в подпапке /gantt-kb-site/)
+site_url: https://igor-v-new.github.io/gantt-kb-site/
+
+backend:
+  name: github
+  repo: Igor-V-new/gantt-kb
+  branch: main
+  commit_messages:
+    create: "Обновление базы: создан материал «{{slug}}»"
+    update: "Обновление базы: изменён материал «{{slug}}»"
+    delete: "Обновление базы: удалён материал «{{slug}}»"
+    uploadMedia: "Обновление базы: загружен файл «{{path}}»"
+    deleteMedia: "Обновление базы: удалён файл «{{path}}»"
+
+# Загруженные картинки и файлы попадают в публичную сборку как есть —
+# не загружайте сюда ничего секретного.
+# public_folder включает подпапку сайта, чтобы превью в админке открывалось
+# на GitHub Pages; при сборке путь /gantt-kb-site/uploads/… становится относительным.
+media_folder: "content/uploads"
+public_folder: "/gantt-kb-site/uploads"
+
+collections:
+  - name: sections
+    label: Разделы
+    label_singular: Раздел
+    description: "Основные материалы базы знаний. Порядок на странице задаёт поле «Порядок»: чем меньше число, тем выше раздел."
+    folder: "content/sections"
+    create: true
+    delete: true
+    identifier_field: title
+    slug:
+      template: "{{slug}}"
+      editable: true
+      hint: "Имя файла материала. Можно оставить как есть."
+    sortable_fields: ["order", "title"]
+    fields:
+      - name: title
+        label: Заголовок
+        widget: string
+        hint: "Название раздела на странице"
+      - name: order
+        label: Порядок
+        widget: number
+        value_type: int
+        default: 100
+        min: 1
+        max: 999
+        hint: "Чем меньше число, тем выше раздел (10, 20, 30 …)"
+      - name: summary
+        label: Короткое описание
+        widget: text
+        required: false
+        hint: "Одно-два предложения под заголовком раздела. Необязательно."
+      - name: body
+        label: Текст раздела
+        widget: markdown
+        hint: "Подзаголовки — уровнем 3 (Heading 3), таблицы и списки поддерживаются."
+
+  - name: notes
+    label: Заметки
+    label_singular: Заметка
+    description: "Короткие дополнения, наблюдения и выводы. Новые заметки показываются выше."
+    folder: "content/notes"
+    create: true
+    delete: true
+    identifier_field: title
+    slug:
+      template: "{{year}}-{{month}}-{{day}}-{{slug}}"
+      editable: true
+      hint: "Имя файла: дата и название"
+    sortable_fields: ["date", "title"]
+    fields:
+      - name: title
+        label: Заголовок
+        widget: string
+      - name: date
+        label: Дата
+        widget: datetime
+        type: date
+        default: "{{now}}"
+        hint: "По этой дате заметки сортируются на странице"
+      - name: tags
+        label: Теги
+        widget: list
+        required: false
+        default: []
+        hint: "Например: теория, риски, практика. Можно оставить пустым."
+      - name: body
+        label: Текст заметки
+        widget: markdown
+        hint: "Подзаголовки — уровнем 3 (Heading 3)."
+
+  - name: settings
+    label: Настройки сайта
+    description: "Заголовок, подзаголовок и тексты первого экрана."
+    files:
+      - name: site
+        label: Общие настройки
+        file: "content/site.yml"
+        fields:
+          - name: title
+            label: Название
+            widget: string
+            hint: "Заголовок страницы и шапки"
+          - name: tagline
+            label: Подзаголовок
+            widget: string
+          - name: intro
+            label: Вступление
+            widget: text
+            required: false
+            hint: "Абзац под подзаголовком на первом экране"
+          - name: footer
+            label: Подпись в подвале
+            widget: string
+            required: false
